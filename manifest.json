@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "SIYAM FB Number Inserter",
+  "version": "1.1",
+  "description": "Insert numbers automatically with CTRL+X support on facebook.com and OTP helper.",
+  "icons": {
+    "16": "icons/SIYAM.png",
+    "48": "icons/SIYAM-34.png",
+    "128": "icons/SIYAM-44.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/SIYAM.png",
+      "48": "icons/SIYAM-34.png",
+      "128": "icons/SIYAM-44.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.facebook.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "activeTab",
+    "storage"
+  ]
+}
